@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EVolution - Mobil Listrik Indonesia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: white;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .logo span {
+            color: #00d4ff;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        nav a:hover, nav a.active {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* Main Content */
+        main {
+            min-height: 100vh;
+            padding: 1rem;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%231a1a2e" width="1200" height="600"/><circle fill="%2300d4ff" opacity="0.1" cx="1000" cy="100" r="300"/><circle fill="%2300d4ff" opacity="0.1" cx="200" cy="400" r="250"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 3rem 1rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            background: #00d4ff;
+            color: #1a1a2e;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,212,255,0.3);
+        }
+
+        /* Featured Cars */
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+            color: #1a1a2e;
+        }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        @media (min-width: 768px) {
+            .featured-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .car-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .car-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .car-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #e0e0e0, #bdbdbd);
+        }
+
+        .car-info {
+            padding: 1.5rem;
+        }
+
+        .car-info h3 {
+            margin-bottom: 0.5rem;
+            color: #1a1a2e;
+        }
+
+        .car-info .price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #00d4ff;
+            margin-bottom: 0.5rem;
+        }
+
+        .car-info .range {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        /* EV Advantages */
+        .advantages {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .advantages-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .advantage-item {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .advantage-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Catalog Page */
+        .filter-bar {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-select {
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            background: white;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* Detail Page */
+        .detail-container {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 0.5rem;
+            padding: 1rem;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            cursor: pointer;
+            background: #e0e0e0;
+        }
+
+        .specifications {
+            padding: 2rem;
+        }
+
+        .spec-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .spec-item {
+            padding: 1rem;
+            background: #f9f9f9;
+            border-radius: 10px;
+        }
+
+        /* Modal/Form */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #1a1a2e;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+        }
+
+        .submit-button {
+            width: 100%;
+            background: #00d4ff;
+            color: #1a1a2e;
+            border: none;
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close-button {
+            float: right;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+            
+            .spec-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">EV<span>olution</span></div>
+        <nav>
+            <ul>
+                <li><a href="#home" class="nav-link active" onclick="navigateTo('home')">Beranda</a></li>
+                <li><a href="#catalog" class="nav-link" onclick="navigateTo('catalog')">Katalog</a></li>
+                <li><a href="#detail" class="nav-link" onclick="navigateTo('detail')">Detail</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <div class="hero">
+                <h1>Masa Depan Berkendara Dimulai Hari Ini</h1>
+                <p>Temukan mobil listrik impian Anda dengan teknologi terkini dan ramah lingkungan</p>
+                <button class="cta-button" onclick="openBookingForm()">Booking Test Drive Sekarang</button>
+            </div>
+
+            <h2 class="section-title">Mobil Unggulan</h2>
+            <div class="featured-grid">
+                <div class="car-card" onclick="showProductDetail(1)">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect fill='%232196F3' width='400' height='300'/><text fill='white' font-size='20' x='50%25' y='50%25' text-anchor='middle' dy='.3em'>Tesla Model 3</text></svg>" alt="Tesla Model 3">
+                    <div class="car-info">
+                        <h3>Tesla Model 3</h3>
+                        <div class="price">Rp 1.500.000.000</div>
+                        <div class="range">🔋 614 km range</div>
+                    </div>
+                </div>
+
+                <div class="car-card" onclick="showProductDetail(2)">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect fill='%234CAF50' width='400' height='300'/><text fill='white' font-size='20' x='50%25' y='50%25' text-anchor='middle' dy='.3em'>Hyundai IONIQ 5</text></svg>" alt="Hyundai IONIQ 5">
+                    <div class="car-info">
+                        <h3>Hyundai IONIQ 5</h3>
+                        <div class="price">Rp 800.000.000</div>
+                        <div class="range">🔋 481 km range</div>
+                    </div>
+                </div>
+
+                <div class="car-card" onclick="showProductDetail(3)">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect fill='%23FF9800' width='400' height='300'/><text fill='white' font-size='20' x='50%25' y='50%25' text-anchor='middle' dy='.3em'>Wuling Air EV</text></svg>" alt="Wuling Air EV">
+                    <div class="car-info">
+                        <h3>Wuling Air EV</h3>
+                        <div class="price">Rp 250.000.000</div>
+                        <div class="range">🔋 300 km range</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="advantages">
+                <h2 class="section-title">Mengapa Memilih EV?</h2>
+                <div class="advantages-grid">
+                    <div class="advantage-item">
+                        <div class="advantage-icon">⚡</div>
+                        <h3>Efisien & Ekonomis</h3>
+                        <p>Biaya operasional jauh lebih rendah dibanding mobil konvensional</p>
+                    </div>
+                    <div class="advantage-item">
+                        <div class="advantage-icon">🌍</div>
+                        <h3>Ramah Lingkungan</h3>
+                        <p>Zero emission untuk masa depan yang lebih hijau</p>
+                    </div>
+                    <div class="advantage-item">
+                        <div class="advantage-icon">🔧</div>
+                        <h3>Perawatan Mudah</h3>
+                        <p>Komponen lebih sedikit, perawatan lebih sederhana</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Catalog Page -->
+        <div id="catalog" class="page">
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <select id="brandFilter" class="filter-select" onchange="filterProducts()">
+                        <option value="all">Semua Merek</option>
+                        <option value="tesla">Tesla</option>
+                        <option value="hyundai">Hyundai</option>
+                        <option value="wuling">Wuling</option>
+                        <option value="bmw">BMW</option>
+                    </select>
+                    <select id="priceFilter" class="filter-select" onchange="filterProducts()">
+                        <option value="all">Semua Harga</option>
+                        <option value="0-500000000">Dibawah 500 Juta</option>
+                        <option value="500000000-1000000000">500 Juta - 1 Miliar</option>
+                        <option value="1000000000-2000000000">Diatas 1 Miliar</option>
+                    </select>
+                </div>
+            </div>
+            <div id="productGrid" class="product-grid">
+                <!-- Products will be rendered here -->
+            </div>
+        </div>
+
+        <!-- Detail Page -->
+        <div id="detail" class="page">
+            <div class="detail-container">
+                <div id="detailGallery" class="gallery"></div>
+                <div class="specifications">
+                    <h2 id="detailName"></h2>
+                    <p id="detailPrice" style="font-size: 1.5rem; color: #00d4ff; font-weight: bold;"></p>
+                    <div class="spec-grid" id="detailSpecs"></div>
+                    <button class="cta-button" onclick="openBookingForm()" style="margin-top: 2rem;">Booking Test Drive</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <button class="close-button" onclick="closeBookingForm()">&times;</button>
+            <h2 style="margin-bottom: 1.5rem;">Booking Test Drive</h2>
+            <form id="bookingForm" onsubmit="submitBooking(event)">
+                <div class="form-group">
+                    <label for="name">Nama Lengkap</label>
+                    <input type="text" id="name" required placeholder="Masukkan nama lengkap">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required placeholder="Masukkan email aktif">
+                </div>
+                <div class="form-group">
+                    <label for="model">Model Pilihan</label>
+                    <select id="model" required>
+                        <option value="">Pilih model mobil</option>
+                        <option value="Tesla Model 3">Tesla Model 3</option>
+                        <option value="Hyundai IONIQ 5">Hyundai IONIQ 5</option>
+                        <option value="Wuling Air EV">Wuling Air EV</option>
+                        <option value="BMW i4">BMW i4</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="date">Tanggal Test Drive</label>
+                    <input type="date" id="date" required min="2024-01-01">
+                </div>
+                <button type="submit" class="submit-button">Kirim Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Product Data
+        const products = [
+            {
+                id: 1,
+                name: "Tesla Model 3",
+                brand: "tesla",
+                price: 1500000000,
+                range: "614 km",
+                images: [
+                    "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect fill='%232196F3' width='400' height='300'/><text fill='white' font-size='20' x='50%25' y='50%25' text-anchor='middle' dy='.3em'>Tesla Model 3</text></svg>",
+                    "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect fill='%231976D2' width='400' height='300'/><text fill='white' font-size='20' x='50%25' y='50%25' text-anchor='middle' dy='.3em'>Side View</text></svg>",
+                    "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect fill='%231564C0' width='400' height='300'/><text fill='white' font-size='20' x='50%25' y='50%25' text-anchor='middle' dy='.3em'>Interior</text></svg>"
+                ],
+                specs: {
+                    "Baterai": "75 kWh",
+                    "Tenaga": "283 hp",
+                    "0-100 km/h": "5.8 detik",
+                    "Top Speed": "225 km/h",
+                    "Penggerak": "RWD",
+                    "Kursi": "5"
+                }
+            },
+            {
+                id: 2,
+                name: "Hyundai IONIQ 5",
+                brand: "hyundai",
+                price: 800000000,
+                range: "481 km",
+                images: [
+                    "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect fill='%234CAF50' width='400' height='300'/><text fill='white' font-size='20' x='50%25' y='50%25' text-anchor='middle' dy='.3em'>IONIQ 5</text></svg>",
+                    "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect fill='%23388E3C' width='400' height='300'/><text fill='white' font-size='20' x='50%25' y='50%25' text-anchor='middle' dy='.3em'>Side View</text></svg>"
+                ],
+                specs: {
+                    "Baterai": "72.6 kWh",
+                    "Tenaga": "217 hp",
+                    "0-100 km/h": "7.4 detik",
+                    "Top Speed": "185 km/h",
+                    "Penggerak": "RWD",
+                    "Kursi": "5"
+                }
+            },
+            {
+                id: 3,
+                name: "Wuling Air EV",
+                brand: "wuling",
+                price: 250000000,
+                range: "300 km",
+                images: [
+                    "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect fill='%23FF9800' width='400' height='300'/><text fill='white' font-size='20' x='50%25' y='50%25' text-anchor='middle' dy='.3em'>Air EV</text></svg>",
+                    "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect fill='%23E65100' width='400' height='300'/><text fill='white' font-size='20' x='50%25' y='50%25' text-anchor='middle' dy='.3em'>Side View</text></svg>"
+                ],
+                specs: {
+                    "Baterai": "26.7 kWh",
+                    "Tenaga": "41 hp",
+                    "0-100 km/h": "-",
+                    "Top Speed": "100 km/h",
+                    "Penggerak": "RWD",
+                    "Kursi": "4"
+                }
+            },
+            {
+                id: 4,
+                name: "BMW i4",
+                brand: "bmw",
+                price: 1700000000,
+                range: "590 km",
+                images: [
+                    "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect fill='%23607D8B' width='400' height='300'/><text fill='white' font-size='20' x='50%25' y='50%25' text-anchor='middle' dy='.3em'>BMW i4</text></svg>"
+                ],
+                specs: {
+                    "Baterai": "83.9 kWh",
+                    "Tenaga": "340 hp",
+                    "0-100 km/h": "5.7 detik",
+                    "Top Speed": "190 km/h",
+                    "Penggerak": "AWD",
+                    "Kursi": "5"
+                }
+            }
+        ];
+
+        let currentDetailId = null;
+
+        // Navigation
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            
+            document.getElementById(pageId).classList.add('active');
+            event.target.classList.add('active');
+            
+            if (pageId === 'catalog') {
+                renderProducts();
+            }
+        }
+
+        // Product Rendering
+        function renderProducts(filteredProducts = null) {
+            const grid = document.getElementById('productGrid');
+            const productsToRender = filteredProducts || products;
+            
+            grid.innerHTML = productsToRender.map(product => `
+                <div class="car-card" onclick="showProductDetail(${product.id})">
+                    <img src="${product.images[0]}" alt="${product.name}">
+                    <div class="car-info">
+                        <h3>${product.name}</h3>
+                        <div class="price">Rp ${product.price.toLocaleString('id-ID')}</div>
+                        <div class="range">🔋 ${product.range} range</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter Products
+        function filterProducts() {
+            const brandFilter = document.getElementById('brandFilter').value;
+            const priceFilter = document.getElementById('priceFilter').value;
+            
+            let filtered = products;
+            
+            if (brandFilter !== 'all') {
+                filtered = filtered.filter(p => p.brand === brandFilter);
+            }
+            
+            if (priceFilter !== 'all') {
+                const [min, max] = priceFilter.split('-').map(Number);
+                filtered = filtered.filter(p => p.price >= min && p.price <= max);
+            }
+            
+            renderProducts(filtered);
+        }
+
+        // Show Product Detail
+        function showProductDetail(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            
+            currentDetailId = productId;
+            document.getElementById('detailName').textContent = product.name;
+            document.getElementById('detailPrice').textContent = `Rp ${product.price.toLocaleString('id-ID')}`;
+            
+            // Gallery
+            const gallery = document.getElementById('detailGallery');
+            gallery.innerHTML = product.images.map(img => 
+                `<img src="${img}" alt="${product.name}">`
+            ).join('');
+            
+            // Specifications
+            const specs = document.getElementById('detailSpecs');
+            specs.innerHTML = Object.entries(product.specs).map(([key, value]) => `
+                <div class="spec-item">
+                    <strong>${key}</strong><br>
+                    ${value}
+                </div>
+            `).join('');
+            
+            navigateTo('detail');
+        }
+
+        // Booking Form
+        function openBookingForm(model = '') {
+            document.getElementById('bookingModal').classList.add('active');
+            if (model) {
+                document.getElementById('model').value = model;
+            }
+        }
+
+        function closeBookingForm() {
+            document.getElementById('bookingModal').classList.remove('active');
+        }
+
+        function submitBooking(event) {
+            event.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                model: document.getElementById('model').value,
+                date: document.getElementById('date').value
+            };
+            
+            alert(`Booking berhasil!\n\nNama: ${formData.name}\nEmail: ${formData.email}\nModel: ${formData.model}\nTanggal: ${formData.date}\n\nTim kami akan menghubungi Anda dalam 1x24 jam.`);
+            
+            closeBookingForm();
+            document.getElementById('bookingForm').reset();
+        }
+
+        // Initialize
+        window.onload = function() {
+            // Set minimum date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('date').min = today;
+            
+            // Initial catalog render
+            renderProducts();
+        };
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target === document.getElementById('bookingModal')) {
+                closeBookingForm();
+            }
+        }
+    </script>
+</body>
+</html>
